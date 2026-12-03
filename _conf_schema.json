@@ -1,0 +1,63 @@
+{
+  "runtime_dir": {
+    "type": "string",
+    "description": "运行时数据目录（队列、封面、音频缓存）",
+    "default": "data",
+    "hint": "留空使用插件目录下的 data"
+  },
+  "queue_port": {
+    "type": "int",
+    "description": "点歌队列端口",
+    "default": 8897
+  },
+  "relay_port": {
+    "type": "int",
+    "description": "弹幕广播端口",
+    "default": 8888
+  },
+  "netease_api": {
+    "type": "string",
+    "description": "网易云接口地址",
+    "default": "http://127.0.0.1:3003"
+  },
+  "chorus_mw": {
+    "type": "string",
+    "description": "翻唱中间层地址",
+    "default": "http://127.0.0.1:3333"
+  },
+  "interaction_persona": {
+    "description": "直播间直连：用哪个人格",
+    "type": "string",
+    "default": "蓝色大肥鱼",
+    "hint": "用于主播麦克风和观众弹幕直连；进场欢迎、关注和礼物感谢固定使用本地模板。"
+  },
+  "voice_direct": {
+    "type": "bool",
+    "description": "主播语音直连模型（流式按句合成）",
+    "default": true,
+    "hint": "开：主播说话时插件直接流式生成、第一句一出就合成，延迟更低；带点歌/播放/查询等工具意图时仍交回 AstrBot。关：全部走 AstrBot。"
+  },
+  "standalone_live": {
+    "type": "bool",
+    "description": "独立模式：开播时关掉 QQ 平台，只留直播间",
+    "default": false,
+    "hint": "打开后适配器启动时会通过 dashboard 接口把 aiocqhttp 平台停用，直播照常使用 AstrBot 的人设/记忆/工具；要恢复 QQ 在插件设置里关掉本开关，或运行 _tools/live_only.py on。记忆是否互通取决于 livingmemory 的记忆作用域。"
+  },
+  "memory_mode": {
+    "description": "记忆存储方式",
+    "type": "string",
+    "default": "summary",
+    "options": [
+      "summary",
+      "legacy",
+      "off"
+    ],
+    "hint": "summary（默认）：消息先进记忆插件的会话库，攒够 N 轮问答后用它自己的总结压成一条记忆；legacy：旧行为，每条弹幕/每句话都存一条（碎）；off：不写记忆。"
+  },
+  "memory_rounds": {
+    "description": "多少轮问答总结一次",
+    "type": "int",
+    "default": 0,
+    "hint": "0 = 用记忆插件里配的「总结触发轮次」（当前 20 轮；一问一答算一轮）。填数字则覆盖。"
+  }
+}

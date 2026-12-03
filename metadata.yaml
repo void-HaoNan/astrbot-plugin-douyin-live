@@ -1,0 +1,7 @@
+name: astrbot_plugin_douyin_live
+display_name: 直播间接入
+desc: 把抖音 / B站 直播间弹幕接进 AstrBot，点歌、唱歌、回复全部走 AstrBot 现有链路
+version: 0.12.2
+author: HaoNan
+repo: https://github.com/void-HaoNan/astrbot-plugin-douyin-live
+astrbot_version: ">=4.16,<5"
